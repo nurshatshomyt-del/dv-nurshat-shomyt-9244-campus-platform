@@ -129,3 +129,76 @@ course and variant:
 
 Keep the app code mostly as it is: you're graded on how you build, ship, secure
 and run it, not on new features.
+# Debate Club Motions — DevOps Final Project
+
+## Project Overview
+
+Debate Club Motions is a cloud-based application designed to manage debate topics and motions. The project demonstrates modern DevOps practices, infrastructure automation, containerization, CI/CD, database management, and cloud deployment.
+
+## Technology Stack
+
+- Python and FastAPI
+- PostgreSQL
+- Docker
+- Kubernetes (k3s)
+- Terraform
+- AWS EC2
+- Amazon ECR
+- Amazon S3
+- GitHub Actions
+- Prometheus and Grafana
+
+## Architecture
+
+The application is designed around a containerized FastAPI service deployed to Kubernetes. PostgreSQL provides persistent data storage. Docker images are stored in Amazon ECR, while Terraform manages AWS infrastructure.
+
+## Infrastructure
+
+- AWS VPC and networking
+- EC2 instances
+- Kubernetes cluster using k3s
+- Amazon ECR container registry
+- Amazon S3 backup storage
+- Terraform infrastructure as code
+
+## Database
+
+PostgreSQL is deployed using Kubernetes StatefulSet and persistent storage.
+
+Database roles:
+- admin
+- app_rw
+- app_ro
+
+Database backups are uploaded to Amazon S3.
+
+## CI/CD
+
+GitHub Actions automates:
+- Automated testing
+- Code quality checks
+- Secret scanning
+- Dependency vulnerability scanning
+- Container security scanning
+
+## Security
+
+The project uses:
+- Kubernetes Secrets
+- Gitleaks
+- Trivy
+- pip-audit
+- Non-root Docker containers
+
+## Deployment
+
+Infrastructure is provisioned using Terraform. The application is packaged as a Docker image and stored in Amazon ECR.
+
+## Project Limitations
+
+The final FastAPI deployment encountered a container startup issue during verification. The Kubernetes infrastructure and PostgreSQL database were deployed, but full application functionality in Kubernetes was not verified.
+
+## Author
+
+Nurshat Shomyt  
+CSS4003 — DevOps Final Project
